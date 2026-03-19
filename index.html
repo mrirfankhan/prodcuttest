@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asian Fabric Mills</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:wght@300;400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D72638;--black:#111;--white:#FAFAFA;--gold:#C9A84C;--cream:#F5ECD7;--gray:#888;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Cormorant Garamond',serif;background:var(--white);color:var(--black);overflow-x:hidden;}
+.page{display:none;}.page.active{display:block;}
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(17,17,17,0.97);display:flex;align-items:center;justify-content:space-between;padding:14px 48px;border-bottom:2px solid var(--red);}
+.nav-logo{display:flex;align-items:center;gap:14px;cursor:pointer;}
+.nav-logo img{width:52px;height:52px;border-radius:50%;border:2px solid var(--red);object-fit:cover;}
+.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:3px;color:var(--white);line-height:1.1;}
+.nav-brand span{color:var(--red);}
+.nav-tagline{font-size:0.6rem;letter-spacing:2px;color:#888;text-transform:uppercase;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--white);text-decoration:none;letter-spacing:2px;text-transform:uppercase;transition:color 0.3s;position:relative;cursor:pointer;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--red);transition:width 0.3s;}
+.nav-links a:hover{color:var(--red);}
+.nav-links a:hover::after{width:100%;}
+#home-hero{min-height:100vh;background:var(--black);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:80px;}
+.hero-bg{position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(215,38,56,0.04) 40px,rgba(215,38,56,0.04) 80px),radial-gradient(ellipse at 20% 50%,rgba(215,38,56,0.15) 0%,transparent 60%),radial-gradient(ellipse at 80% 50%,rgba(201,168,76,0.1) 0%,transparent 60%);}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{display:inline-block;font-size:0.75rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:6px 20px;margin-bottom:28px;animation:fadeUp 1s ease both;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,10vw,8rem);color:var(--white);letter-spacing:6px;line-height:0.95;animation:fadeUp 1s 0.2s ease both;}
+.hero-title span{color:var(--red);}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--gray);letter-spacing:4px;text-transform:uppercase;margin-top:20px;animation:fadeUp 1s 0.35s ease both;}
+.hero-divider{width:80px;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));margin:28px auto;animation:fadeUp 1s 0.45s ease both;}
+.hero-desc{max-width:560px;margin:0 auto 36px;font-size:1.15rem;color:#bbb;line-height:1.8;animation:fadeUp 1s 0.55s ease both;}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp 1s 0.65s ease both;}
+.btn-primary{background:var(--red);color:var(--white);padding:14px 36px;font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;font-family:'Cormorant Garamond',serif;font-weight:600;transition:all 0.3s;border:2px solid var(--red);cursor:pointer;}
+.btn-primary:hover{background:transparent;color:var(--red);}
+.btn-outline{background:transparent;color:var(--white);padding:14px 36px;font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;font-family:'Cormorant Garamond',serif;font-weight:600;transition:all 0.3s;border:2px solid rgba(255,255,255,0.3);cursor:pointer;}
+.btn-outline:hover{border-color:var(--white);}
+.stats-strip{background:var(--red);display:flex;justify-content:center;flex-wrap:wrap;}
+.stat-item{padding:28px 56px;text-align:center;border-right:1px solid rgba(255,255,255,0.2);}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--white);letter-spacing:2px;}
+.stat-label{font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.8);}
+section{padding:100px 48px;}
+.section-tag{font-size:0.75rem;letter-spacing:5px;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;color:var(--black);}
+.section-line{width:60px;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));margin:20px 0 32px;}
+#about-sec{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-logo-wrap{width:100%;aspect-ratio:1;max-width:380px;background:var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 30px 80px rgba(215,38,56,0.3);}
+.about-logo-wrap img{width:88%;height:88%;border-radius:50%;object-fit:cover;}
+.about-badge{position:absolute;bottom:-20px;right:-20px;background:var(--red);color:var(--white);padding:18px 24px;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;line-height:1.2;}
+.about-text p{font-size:1.15rem;line-height:1.9;color:#444;margin-bottom:20px;}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px;}
+.feature-chip{display:flex;align-items:center;gap:10px;background:var(--white);padding:12px 16px;border-left:3px solid var(--red);font-size:0.9rem;font-weight:600;letter-spacing:1px;}
+.feature-chip .dot{width:8px;height:8px;background:var(--red);border-radius:50%;flex-shrink:0;}
+#products-sec{background:var(--black);text-align:center;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:3px;margin-top:60px;}
+.product-card{background:#1a1a1a;text-align:center;transition:all 0.4s;position:relative;overflow:hidden;cursor:pointer;}
+.product-img-wrap{width:100%;height:220px;overflow:hidden;}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;filter:brightness(0.85);}
+.product-card:hover .product-img-wrap img{transform:scale(1.08);filter:brightness(1);}
+.product-card::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));transform:scaleX(0);transition:transform 0.4s;z-index:2;}
+.product-card:hover{transform:translateY(-4px);}
+.product-card:hover::before{transform:scaleX(1);}
+.product-body{padding:28px 24px;}
+.product-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--white);letter-spacing:3px;margin-bottom:10px;}
+.product-desc-short{font-size:0.95rem;color:#888;line-height:1.7;margin-bottom:16px;}
+.product-view-btn{display:inline-block;font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:6px 18px;transition:all 0.3s;}
+.product-card:hover .product-view-btn{background:var(--gold);color:var(--black);}
+.product-detail-page{padding-top:80px;min-height:100vh;background:var(--black);}
+.product-hero{height:55vh;position:relative;overflow:hidden;display:flex;align-items:flex-end;}
+.product-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.45);}
+.product-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,1) 0%,rgba(17,17,17,0.3) 60%,transparent 100%);}
+.product-hero-content{position:relative;z-index:2;padding:40px 60px;width:100%;}
+.product-back-btn{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:#aaa;cursor:pointer;transition:color 0.3s;margin-bottom:20px;background:none;border:none;font-family:'Cormorant Garamond',serif;}
+.product-back-btn:hover{color:var(--red);}
+.product-hero-tag{font-size:0.75rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.product-hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,6rem);color:var(--white);letter-spacing:6px;line-height:1;}
+.product-hero-sub{font-size:1.1rem;color:#aaa;margin-top:12px;letter-spacing:2px;}
+.product-gallery-section{background:var(--black);padding:60px 48px;}
+.gallery-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:4px;color:var(--white);margin-bottom:40px;text-align:center;}
+.gallery-title span{color:var(--gold);}
+.photo-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:1100px;margin:0 auto;}
+.gallery-item{overflow:hidden;position:relative;cursor:pointer;background:#1a1a1a;}
+.gallery-item:first-child{grid-column:1/-1;height:460px;}
+.gallery-item:not(:first-child){height:300px;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s,filter 0.3s;filter:brightness(0.9);}
+.gallery-item:hover img{transform:scale(1.06);filter:brightness(1.05);}
+.overlay-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(17,17,17,0.85),transparent);padding:24px 20px 16px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;color:var(--white);opacity:0;transition:opacity 0.3s;}
+.gallery-item:hover .overlay-label{opacity:1;}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:9999;align-items:center;justify-content:center;}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:90vw;max-height:90vh;object-fit:contain;}
+.lightbox-close{position:absolute;top:20px;right:28px;font-size:2.5rem;color:#fff;cursor:pointer;font-family:'Bebas Neue',sans-serif;}
+.lightbox-close:hover{color:var(--red);}
+.product-info-strip{background:var(--red);display:flex;justify-content:center;flex-wrap:wrap;}
+.product-info-item{padding:24px 48px;text-align:center;border-right:1px solid rgba(255,255,255,0.2);}
+.product-info-item:last-child{border-right:none;}
+.product-info-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white);letter-spacing:2px;}
+.product-info-label{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.85);}
+.pdesc-wrap{background:#0f0f0f;padding:60px 48px;}
+.pdesc-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1200px;margin:0 auto;}
+.pdesc-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--white);margin-bottom:20px;}
+.pdesc-text{font-size:1.05rem;color:#999;line-height:1.9;}
+.spec-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:3px;color:var(--gold);margin-bottom:20px;}
+.spec-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #222;font-size:0.95rem;}
+.spec-key{color:#888;}
+.spec-val{color:var(--white);font-weight:600;}
+.product-enquiry{background:var(--black);padding:60px 48px;text-align:center;border-top:1px solid #222;}
+.enquiry-title{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--white);letter-spacing:4px;margin-bottom:12px;}
+.enquiry-sub{font-size:1.05rem;color:#888;margin-bottom:32px;}
+.enquiry-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-wa-big{background:#25D366;color:#fff;padding:16px 40px;font-size:0.9rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Cormorant Garamond',serif;font-weight:700;border:none;transition:background 0.2s;}
+.btn-wa-big:hover{background:#1ebe5d;}
+.btn-secondary{background:transparent;color:var(--white);padding:16px 40px;font-size:0.9rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Cormorant Garamond',serif;font-weight:700;border:2px solid #444;transition:all 0.2s;}
+.btn-secondary:hover{border-color:var(--white);}
+#colors-sec{background:#f8f8f8;text-align:center;}
+.color-intro{max-width:600px;margin:0 auto 16px;font-size:1.1rem;color:#555;line-height:1.8;}
+.color-hint{font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:48px;}
+.color-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1100px;margin:0 auto 40px;}
+.color-swatch{width:80px;height:80px;border-radius:6px;cursor:pointer;position:relative;transition:transform 0.2s,box-shadow 0.2s;flex-shrink:0;border:3px solid transparent;}
+.color-swatch:hover{transform:scale(1.12);box-shadow:0 8px 24px rgba(0,0,0,0.2);}
+.color-swatch.selected{border-color:var(--black);transform:scale(1.12);box-shadow:0 0 0 3px var(--red),0 8px 24px rgba(0,0,0,0.25);}
+.color-swatch .swatch-num{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:0.65rem;font-weight:700;color:rgba(0,0,0,0.6);text-shadow:0 0 4px rgba(255,255,255,0.8);}
+.selected-panel{background:var(--black);color:var(--white);max-width:700px;margin:0 auto;padding:32px 40px;text-align:left;display:none;}
+.selected-panel.visible{display:block;}
+.selected-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:3px;color:var(--gold);margin-bottom:16px;}
+.selected-swatches{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;min-height:48px;}
+.mini-swatch{width:44px;height:44px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;color:rgba(0,0,0,0.6);text-shadow:0 0 4px rgba(255,255,255,0.8);position:relative;}
+.mini-swatch .remove-btn{position:absolute;top:-6px;right:-6px;background:var(--red);color:var(--white);border:none;border-radius:50%;width:16px;height:16px;font-size:0.55rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.selected-text-box{background:#1a1a1a;padding:14px 18px;font-size:0.85rem;color:#ccc;margin-bottom:20px;word-break:break-all;border-left:3px solid var(--red);}
+.panel-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-copy,.btn-wa,.btn-clear{padding:12px 24px;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'Cormorant Garamond',serif;font-weight:700;border:none;transition:all 0.2s;}
+.btn-copy{background:var(--white);color:var(--black);}
+.btn-copy:hover{background:var(--gold);}
+.btn-wa{background:#25D366;color:var(--white);}
+.btn-wa:hover{background:#1ebe5d;}
+.btn-clear{background:transparent;color:#888;border:1px solid #444;}
+.btn-clear:hover{color:var(--white);border-color:var(--white);}
+.copy-toast{display:none;background:var(--red);color:var(--white);padding:10px 20px;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;margin-top:12px;}
+#contact-sec{background:var(--black);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.contact-item{display:flex;gap:20px;align-items:flex-start;margin-bottom:32px;}
+.contact-icon{width:48px;height:48px;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.contact-label{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.contact-value{font-size:1.05rem;color:var(--white);line-height:1.6;}
+.contact-form-wrap{background:#1a1a1a;padding:40px;}
+.form-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;color:var(--white);margin-bottom:28px;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:#111;color:var(--white);border:1px solid #333;padding:12px 16px;font-family:'Cormorant Garamond',serif;font-size:1rem;outline:none;transition:border-color 0.3s;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--red);}
+.form-group textarea{height:100px;resize:none;}
+.form-group select option{background:#111;}
+.form-submit{width:100%;background:var(--red);color:var(--white);border:none;padding:16px;font-family:'Cormorant Garamond',serif;font-size:0.9rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background 0.3s;}
+.form-submit:hover{background:#b51f2e;}
+footer{background:#0a0a0a;color:#666;text-align:center;padding:40px;border-top:1px solid #222;font-size:0.85rem;letter-spacing:2px;}
+footer span{color:var(--red);}
+@media(max-width:768px){
+  nav{padding:12px 20px;}
+  .nav-links{display:none;}
+  section{padding:60px 20px;}
+  #about-sec,#contact-sec{grid-template-columns:1fr;gap:40px;}
+  .about-logo-wrap{max-width:260px;margin:0 auto;}
+  .stat-item{padding:20px 28px;}
+  .color-swatch{width:60px;height:60px;}
+  .photo-gallery{grid-template-columns:1fr;}
+  .gallery-item:first-child,.gallery-item:not(:first-child){height:240px;}
+  .pdesc-inner{grid-template-columns:1fr;}
+  .product-hero-content{padding:24px 20px;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo" onclick="showPage('main')">
+    <img src="logo.png" alt="Logo" onerror="this.style.background='var(--red)'">
+    <div>
+      <div class="nav-brand"><span>ASIAN</span> FABRIC MILLS</div>
+      <div class="nav-tagline">A Cotton Product Unit</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="goMain('home-hero')">Home</a></li>
+    <li><a onclick="goMain('about-sec')">About</a></li>
+    <li><a onclick="goMain('products-sec')">Products</a></li>
+    <li><a onclick="goMain('colors-sec')">Colours</a></li>
+    <li><a onclick="goMain('contact-sec')">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN PAGE -->
+<div id="main-page" class="page active">
+  <div id="home-hero" style="min-height:100vh;background:var(--black);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:80px;">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">® Est. Manufacturing Unit — Balotra, Rajasthan</div>
+      <h1 class="hero-title"><span>Asian</span><br>Fabric Mills</h1>
+      <p class="hero-sub">A Premium Cotton Product Unit</p>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">Premium quality Poplin, Petticoat, Nighty, Rayon Plain & Print — crafted with excellence, delivered in 70+ vibrant colours.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="gotoId('products-sec')">View Products</button>
+        <button class="btn-outline" onclick="gotoId('colors-sec')">Colour Chart</button>
+      </div>
+    </div>
+  </div>
+  <div class="stats-strip">
+    <div class="stat-item"><div class="stat-num">70+</div><div class="stat-label">Colours Available</div></div>
+    <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">Product Types</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Quality Assured</div></div>
+    <div class="stat-item"><div class="stat-num">B2B</div><div class="stat-label">Wholesale Supply</div></div>
+  </div>
+  <section id="about-sec" style="background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+    <div style="position:relative;">
+      <div class="about-logo-wrap">
+        <img src="logo.png" alt="Asian Fabric Mills" onerror="this.style.background='var(--red)'">
+      </div>
+      <div class="about-badge">COTTON<br>PRODUCT<br>UNIT ®</div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">About Us</div>
+      <h2 class="section-title">Crafting Quality<br>Fabrics Since Day One</h2>
+      <div class="section-line"></div>
+      <p>Asian Fabric Mills is a leading manufacturing company based in Balotra, Rajasthan — specializing in premium cotton-based fabrics used across the garment and textile industry.</p>
+      <p>Our manufacturing unit produces consistent quality across our full product range, available in 70+ vibrant colour options for wholesale buyers.</p>
+      <div class="about-features">
+        <div class="feature-chip"><div class="dot"></div>Poplin Fabric</div>
+        <div class="feature-chip"><div class="dot"></div>Petticoat Cloth</div>
+        <div class="feature-chip"><div class="dot"></div>Nighty Fabric</div>
+        <div class="feature-chip"><div class="dot"></div>Rayon Plain</div>
+        <div class="feature-chip"><div class="dot"></div>Rayon Print</div>
+        <div class="feature-chip"><div class="dot"></div>70+ Colours</div>
+      </div>
+    </div>
+  </section>
+  <section id="products-sec" style="background:var(--black);text-align:center;">
+    <div class="section-tag" style="color:var(--gold);">Our Products</div>
+    <h2 class="section-title" style="color:var(--white);">What We Manufacture</h2>
+    <div class="section-line" style="margin:20px auto 0;"></div>
+    <p style="color:#888;margin-top:16px;font-size:1rem;letter-spacing:1px;">Click on any product to view full gallery &amp; details</p>
+    <div class="products-grid">
+      <div class="product-card" onclick="showProduct('poplin')">
+        <div class="product-img-wrap"><img src="poplin4.png" alt="Poplin"></div>
+        <div class="product-body">
+          <div class="product-name">Poplin</div>
+          <p class="product-desc-short">Premium poplin fabric in 70+ colours — crisp finish, durable weave.</p>
+          <span class="product-view-btn">View Gallery →</span>
+        </div>
+      </div>
+      <div class="product-card" onclick="showProduct('petticoat')">
+        <div class="product-img-wrap"><img src="petticoat4.png" alt="Petticoat"></div>
+        <div class="product-body">
+          <div class="product-name">Petticoat</div>
+          <p class="product-desc-short">High-quality petticoat cloth with excellent colour retention.</p>
+          <span class="product-view-btn">View Gallery →</span>
+        </div>
+      </div>
+      <div class="product-card" onclick="showProduct('nighty')">
+        <div class="product-img-wrap"><img src="poplin2.png" alt="Nighty"></div>
+        <div class="product-body">
+          <div class="product-name">Nighty</div>
+          <p class="product-desc-short">Soft, breathable nighty fabric — ideal for sleepwear manufacturing.</p>
+          <span class="product-view-btn">View Gallery →</span>
+        </div>
+      </div>
+      <div class="product-card" onclick="showProduct('rayonplain')">
+        <div class="product-img-wrap"><img src="poplin3.png" alt="Rayon Plain"></div>
+        <div class="product-body">
+          <div class="product-name">Rayon Plain</div>
+          <p class="product-desc-short">Smooth rayon plain fabric with luxurious drape — full colour catalogue.</p>
+          <span class="product-view-btn">View Gallery →</span>
+        </div>
+      </div>
+      <div class="product-card" onclick="showProduct('rayonprint')">
+        <div class="product-img-wrap"><img src="poplin4.png" alt="Rayon Print"></div>
+        <div class="product-body">
+          <div class="product-name">Rayon Print</div>
+          <p class="product-desc-short">Vibrant rayon printed fabrics with bold patterns and fade-resistant colours.</p>
+          <span class="product-view-btn">View Gallery →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="colors-sec" style="background:#f8f8f8;text-align:center;">
+    <div class="section-tag">Colour Catalogue</div>
+    <h2 class="section-title">Select Your Colours</h2>
+    <div class="section-line" style="margin:20px auto;"></div>
+    <p class="color-intro">Browse our 70+ colour range. Click to select — then send directly to WhatsApp!</p>
+    <p class="color-hint">✦ Click to select · Click again to deselect · Multi-select supported</p>
+    <div class="color-grid" id="colorGrid"></div>
+    <div class="selected-panel" id="selectedPanel">
+      <div class="selected-title">✦ Your Selected Colours</div>
+      <div class="selected-swatches" id="selectedSwatches"></div>
+      <div class="selected-text-box" id="selectedText">No colours selected yet.</div>
+      <div class="panel-actions">
+        <button class="btn-copy" onclick="copyText()">Copy</button>
+        <button class="btn-wa" onclick="sendWhatsApp()">📱 Send on WhatsApp</button>
+        <button class="btn-clear" onclick="clearAll()">Clear All</button>
+      </div>
+      <div class="copy-toast" id="copyToast">✓ Copied!</div>
+    </div>
+  </section>
+  <section id="contact-sec" style="background:var(--black);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;">
+    <div>
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title" style="color:var(--white);">Contact Us</h2>
+      <div class="section-line"></div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><div class="contact-label">Address</div><div class="contact-value">Asian Fabric Mills, Near IIIRD Phase<br>Industrial Area, Balotra, Rajasthan</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div><div class="contact-label">WhatsApp / Phone</div><div class="contact-value">+91 95214 88835</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div><div class="contact-label">Business Hours</div><div class="contact-value">Mon – Sat: 9:00 AM – 7:00 PM</div></div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <div class="form-title">Send Enquiry</div>
+      <div class="form-group"><label>Your Name</label><input type="text" placeholder="Enter your name" id="fname"></div>
+      <div class="form-group"><label>Phone / WhatsApp</label><input type="text" placeholder="+91 95214 88835" id="fphone"></div>
+      <div class="form-group"><label>Product Interest</label>
+        <select id="fproduct"><option value="">Select Product</option><option>Poplin</option><option>Petticoat</option><option>Nighty</option><option>Rayon Plain</option><option>Rayon Print</option></select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Write your enquiry..." id="fmessage"></textarea></div>
+      <button class="form-submit" onclick="submitEnquiry()">Send via WhatsApp</button>
+    </div>
+  </section>
+  <footer>
+    <p>© 2025 <span>Asian Fabric Mills</span> — A Cotton Product Unit ®</p>
+    <p style="margin-top:8px;font-size:0.75rem;">Near IIIRD Phase Industrial Area, Balotra, Rajasthan · All rights reserved</p>
+  </footer>
+</div>
+
+<!-- POPLIN PAGE -->
+<div id="poplin-page" class="page">
+  <div class="product-detail-page">
+    <div class="product-hero">
+      <img class="product-hero-img" src="poplin4.png" alt="Poplin">
+      <div class="product-hero-overlay"></div>
+      <div class="product-hero-content">
+        <button class="product-back-btn" onclick="goMain('products-sec')">← Back to Products</button>
+        <div class="product-hero-tag">Asian Fabric Mills — Premium Collection</div>
+        <div class="product-hero-title">POPLIN<br>FABRIC</div>
+        <div class="product-hero-sub">Available in 70+ Colours · Wholesale · Balotra</div>
+      </div>
+    </div>
+    <div class="product-info-strip">
+      <div class="product-info-item"><div class="product-info-num">70+</div><div class="product-info-label">Colours</div></div>
+      <div class="product-info-item"><div class="product-info-num">30S</div><div class="product-info-label">Count</div></div>
+      <div class="product-info-item"><div class="product-info-num">44"</div><div class="product-info-label">Width</div></div>
+      <div class="product-info-item"><div class="product-info-num">B2B</div><div class="product-info-label">Wholesale</div></div>
+    </div>
+    <div class="product-gallery-section">
+      <div class="gallery-title">✦ Our <span>Poplin</span> Gallery</div>
+      <div class="photo-gallery">
+        <div class="gallery-item" onclick="openLightbox('poplin4.png')">
+          <img src="poplin4.png" alt="Poplin Colour Rolls">
+          <div class="overlay-label">POPLIN — 70+ COLOUR ROLLS</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('poplin1.png')">
+          <img src="poplin1.png" alt="Poplin Fabric Stacks">
+          <div class="overlay-label">POPLIN — FABRIC STACKS</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('poplin2.png')">
+          <img src="poplin2.png" alt="Poplin Warehouse">
+          <div class="overlay-label">POPLIN — WAREHOUSE STOCK</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('poplin3.png')">
+          <img src="poplin3.png" alt="Poplin Colour Range">
+          <div class="overlay-label">POPLIN — COLOUR RANGE</div>
+        </div>
+      </div>
+    </div>
+    <div class="pdesc-wrap">
+      <div class="pdesc-inner">
+        <div>
+          <div class="pdesc-title">About Our Poplin</div>
+          <p class="pdesc-text">Our Poplin fabric is manufactured with premium quality cotton yarn, offering an excellent crisp finish and superior colour vibrancy. Available in a stunning range of 70+ solid colours, our Poplin is widely used for making petticoats, kurtis, salwar suits, and dress materials.<br><br>We supply directly from our manufacturing unit in Balotra, Rajasthan — ensuring the best wholesale prices with consistent quality in every lot.</p>
+        </div>
+        <div>
+          <div class="spec-title">Product Specifications</div>
+          <div class="spec-row"><span class="spec-key">Material</span><span class="spec-val">100% Cotton</span></div>
+          <div class="spec-row"><span class="spec-key">Count</span><span class="spec-val">30S / 40S</span></div>
+          <div class="spec-row"><span class="spec-key">Width</span><span class="spec-val">36" / 44"</span></div>
+          <div class="spec-row"><span class="spec-key">Colours</span><span class="spec-val">70+ Solid Shades</span></div>
+          <div class="spec-row"><span class="spec-key">Finish</span><span class="spec-val">Soft / Stiff</span></div>
+          <div class="spec-row"><span class="spec-key">MOQ</span><span class="spec-val">Wholesale Only</span></div>
+          <div class="spec-row"><span class="spec-key">Supply From</span><span class="spec-val">Balotra, Rajasthan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="product-enquiry">
+      <div class="enquiry-title">INTERESTED IN POPLIN?</div>
+      <p class="enquiry-sub">Contact us directly for wholesale pricing and availability</p>
+      <div class="enquiry-btns">
+        <button class="btn-wa-big" onclick="enquireProduct('Poplin')">📱 WhatsApp Enquiry</button>
+        <button class="btn-secondary" onclick="goMain('colors-sec')">🎨 Check Colour Chart</button>
+      </div>
+    </div>
+    <footer><p>© 2025 <span>Asian Fabric Mills</span> — A Cotton Product Unit ®</p></footer>
+  </div>
+</div>
+
+<!-- PETTICOAT PAGE -->
+<div id="petticoat-page" class="page">
+  <div class="product-detail-page">
+    <div class="product-hero">
+      <img class="product-hero-img" src="petticoat4.png" alt="Petticoat">
+      <div class="product-hero-overlay"></div>
+      <div class="product-hero-content">
+        <button class="product-back-btn" onclick="goMain('products-sec')">← Back to Products</button>
+        <div class="product-hero-tag">Asian Fabric Mills — Premium Collection</div>
+        <div class="product-hero-title">PETTICOAT<br>FABRIC</div>
+        <div class="product-hero-sub">Available in 70+ Colours · Wholesale Supply</div>
+      </div>
+    </div>
+    <div class="product-info-strip">
+      <div class="product-info-item"><div class="product-info-num">70+</div><div class="product-info-label">Colours</div></div>
+      <div class="product-info-item"><div class="product-info-num">36"</div><div class="product-info-label">Width</div></div>
+      <div class="product-info-item"><div class="product-info-num">Soft</div><div class="product-info-label">Finish</div></div>
+      <div class="product-info-item"><div class="product-info-num">B2B</div><div class="product-info-label">Wholesale</div></div>
+    </div>
+    <div class="product-gallery-section">
+      <div class="gallery-title">✦ Our <span>Petticoat</span> Gallery</div>
+      <div class="photo-gallery">
+        <div class="gallery-item" onclick="openLightbox('petticoat1.png')"><img src="petticoat1.png" alt="Petticoat Sky Blue"><div class="overlay-label">PETTICOAT — SKY BLUE</div></div>
+        <div class="gallery-item" onclick="openLightbox('petticoat2.png')"><img src="petticoat2.png" alt="Petticoat Pink Fabric"><div class="overlay-label">PETTICOAT — PINK FABRIC</div></div>
+        <div class="gallery-item" onclick="openLightbox('petticoat3.png')"><img src="petticoat3.png" alt="Petticoat Rose Pink"><div class="overlay-label">PETTICOAT — ROSE PINK</div></div>
+        <div class="gallery-item" onclick="openLightbox('petticoat4.png')"><img src="petticoat4.png" alt="Petticoat Colour Range"><div class="overlay-label">PETTICOAT — 70+ COLOUR RANGE</div></div>
+        <div class="gallery-item" onclick="openLightbox('petticoat5.png')"><img src="petticoat5.png" alt="Petticoat Wholesale Stock"><div class="overlay-label">PETTICOAT — WHOLESALE STOCK</div></div>
+      </div>
+    </div>
+    <div class="pdesc-wrap">
+      <div class="pdesc-inner">
+        <div><div class="pdesc-title">About Our Petticoat</div><p class="pdesc-text">Asian Fabric Mills petticoat fabric is known for its smooth texture, excellent colour retention, and comfortable feel. Available in all 70 standard colours, our petticoat cloth is the choice of garment manufacturers across India.</p></div>
+        <div>
+          <div class="spec-title">Product Specifications</div>
+          <div class="spec-row"><span class="spec-key">Material</span><span class="spec-val">Cotton / Blend</span></div>
+          <div class="spec-row"><span class="spec-key">Width</span><span class="spec-val">36" / 44"</span></div>
+          <div class="spec-row"><span class="spec-key">Colours</span><span class="spec-val">70+ Shades</span></div>
+          <div class="spec-row"><span class="spec-key">Finish</span><span class="spec-val">Smooth Soft</span></div>
+          <div class="spec-row"><span class="spec-key">MOQ</span><span class="spec-val">Wholesale Only</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="product-enquiry">
+      <div class="enquiry-title">INTERESTED IN PETTICOAT?</div>
+      <p class="enquiry-sub">Contact us for wholesale pricing</p>
+      <div class="enquiry-btns">
+        <button class="btn-wa-big" onclick="enquireProduct('Petticoat')">📱 WhatsApp Enquiry</button>
+        <button class="btn-secondary" onclick="goMain('colors-sec')">🎨 Check Colour Chart</button>
+      </div>
+    </div>
+    <footer><p>© 2025 <span>Asian Fabric Mills</span> — A Cotton Product Unit ®</p></footer>
+  </div>
+</div>
+
+<!-- NIGHTY PAGE -->
+<div id="nighty-page" class="page">
+  <div class="product-detail-page">
+    <div class="product-hero">
+      <img class="product-hero-img" src="poplin2.png" alt="Nighty">
+      <div class="product-hero-overlay"></div>
+      <div class="product-hero-content">
+        <button class="product-back-btn" onclick="goMain('products-sec')">← Back to Products</button>
+        <div class="product-hero-tag">Asian Fabric Mills — Premium Collection</div>
+        <div class="product-hero-title">NIGHTY<br>FABRIC</div>
+        <div class="product-hero-sub">Soft &amp; Breathable · Wholesale Supply</div>
+      </div>
+    </div>
+    <div class="product-info-strip">
+      <div class="product-info-item"><div class="product-info-num">Soft</div><div class="product-info-label">Texture</div></div>
+      <div class="product-info-item"><div class="product-info-num">44"</div><div class="product-info-label">Width</div></div>
+      <div class="product-info-item"><div class="product-info-num">Light</div><div class="product-info-label">Weight</div></div>
+      <div class="product-info-item"><div class="product-info-num">B2B</div><div class="product-info-label">Wholesale</div></div>
+    </div>
+    <div class="product-gallery-section">
+      <div class="gallery-title">✦ Our <span>Nighty</span> Gallery</div>
+      <div class="photo-gallery">
+        <div class="gallery-item" onclick="openLightbox('poplin2.png')"><img src="poplin2.png" alt="Nighty"><div class="overlay-label">NIGHTY — WAREHOUSE STOCK</div></div>
+        <div class="gallery-item" onclick="openLightbox('poplin1.png')"><img src="poplin1.png" alt="Nighty Stacks"><div class="overlay-label">NIGHTY — FABRIC STACKS</div></div>
+        <div class="gallery-item" onclick="openLightbox('poplin3.png')"><img src="poplin3.png" alt="Nighty Colours"><div class="overlay-label">NIGHTY — COLOUR RANGE</div></div>
+      </div>
+    </div>
+    <div class="pdesc-wrap">
+      <div class="pdesc-inner">
+        <div><div class="pdesc-title">About Our Nighty Fabric</div><p class="pdesc-text">Our Nighty fabric is specially manufactured for sleepwear — soft, lightweight, and breathable. Made with fine quality cotton/blend yarn, it ensures all-night comfort. Available in solid colours and prints for diverse garment requirements.</p></div>
+        <div>
+          <div class="spec-title">Product Specifications</div>
+          <div class="spec-row"><span class="spec-key">Material</span><span class="spec-val">Cotton / Blend</span></div>
+          <div class="spec-row"><span class="spec-key">Width</span><span class="spec-val">44" / 58"</span></div>
+          <div class="spec-row"><span class="spec-key">Type</span><span class="spec-val">Solid / Printed</span></div>
+          <div class="spec-row"><span class="spec-key">Finish</span><span class="spec-val">Soft / Smooth</span></div>
+          <div class="spec-row"><span class="spec-key">MOQ</span><span class="spec-val">Wholesale Only</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="product-enquiry">
+      <div class="enquiry-title">INTERESTED IN NIGHTY?</div>
+      <p class="enquiry-sub">Contact us for wholesale pricing</p>
+      <div class="enquiry-btns"><button class="btn-wa-big" onclick="enquireProduct('Nighty')">📱 WhatsApp Enquiry</button></div>
+    </div>
+    <footer><p>© 2025 <span>Asian Fabric Mills</span> — A Cotton Product Unit ®</p></footer>
+  </div>
+</div>
+
+<!-- RAYON PLAIN PAGE -->
+<div id="rayonplain-page" class="page">
+  <div class="product-detail-page">
+    <div class="product-hero">
+      <img class="product-hero-img" src="poplin3.png" alt="Rayon Plain">
+      <div class="product-hero-overlay"></div>
+      <div class="product-hero-content">
+        <button class="product-back-btn" onclick="goMain('products-sec')">← Back to Products</button>
+        <div class="product-hero-tag">Asian Fabric Mills — Premium Collection</div>
+        <div class="product-hero-title">RAYON<br>PLAIN</div>
+        <div class="product-hero-sub">Luxurious Drape · Full Colour Range</div>
+      </div>
+    </div>
+    <div class="product-info-strip">
+      <div class="product-info-item"><div class="product-info-num">Soft</div><div class="product-info-label">Drape</div></div>
+      <div class="product-info-item"><div class="product-info-num">58"</div><div class="product-info-label">Width</div></div>
+      <div class="product-info-item"><div class="product-info-num">140</div><div class="product-info-label">GSM</div></div>
+      <div class="product-info-item"><div class="product-info-num">B2B</div><div class="product-info-label">Wholesale</div></div>
+    </div>
+    <div class="product-gallery-section">
+      <div class="gallery-title">✦ Our <span>Rayon Plain</span> Gallery</div>
+      <div class="photo-gallery">
+        <div class="gallery-item" onclick="openLightbox('poplin3.png')"><img src="poplin3.png" alt="Rayon Plain"><div class="overlay-label">RAYON PLAIN — FABRIC</div></div>
+        <div class="gallery-item" onclick="openLightbox('poplin4.png')"><img src="poplin4.png" alt="Rayon Plain Rolls"><div class="overlay-label">RAYON PLAIN — COLOUR ROLLS</div></div>
+        <div class="gallery-item" onclick="openLightbox('poplin1.png')"><img src="poplin1.png" alt="Rayon Plain Stock"><div class="overlay-label">RAYON PLAIN — STOCK</div></div>
+      </div>
+    </div>
+    <div class="pdesc-wrap">
+      <div class="pdesc-inner">
+        <div><div class="pdesc-title">About Rayon Plain</div><p class="pdesc-text">Our Rayon Plain fabric offers beautiful natural sheen and excellent drapeability. Widely used for kurtis, sarees, dress materials and fashion garments. The smooth surface accepts vibrant dyes, giving outstanding colour output across our full shade range.</p></div>
+        <div>
+          <div class="spec-title">Product Specifications</div>
+          <div class="spec-row"><span class="spec-key">Material</span><span class="spec-val">100% Rayon</span></div>
+          <div class="spec-row"><span class="spec-key">Width</span><span class="spec-val">44" / 58"</span></div>
+          <div class="spec-row"><span class="spec-key">GSM</span><span class="spec-val">100–140 GSM</span></div>
+          <div class="spec-row"><span class="spec-key">Type</span><span class="spec-val">Solid Plain</span></div>
+          <div class="spec-row"><span class="spec-key">MOQ</span><span class="spec-val">Wholesale Only</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="product-enquiry">
+      <div class="enquiry-title">INTERESTED IN RAYON PLAIN?</div>
+      <p class="enquiry-sub">Contact us for wholesale pricing</p>
+      <div class="enquiry-btns"><button class="btn-wa-big" onclick="enquireProduct('Rayon Plain')">📱 WhatsApp Enquiry</button></div>
+    </div>
+    <footer><p>© 2025 <span>Asian Fabric Mills</span> — A Cotton Product Unit ®</p></footer>
+  </div>
+</div>
+
+<!-- RAYON PRINT PAGE -->
+<div id="rayonprint-page" class="page">
+  <div class="product-detail-page">
+    <div class="product-hero">
+      <img class="product-hero-img" src="poplin4.png" alt="Rayon Print">
+      <div class="product-hero-overlay"></div>
+      <div class="product-hero-content">
+        <button class="product-back-btn" onclick="goMain('products-sec')">← Back to Products</button>
+        <div class="product-hero-tag">Asian Fabric Mills — Premium Collection</div>
+        <div class="product-hero-title">RAYON<br>PRINT</div>
+        <div class="product-hero-sub">Bold Patterns · Fade-Resistant · Wholesale</div>
+      </div>
+    </div>
+    <div class="product-info-strip">
+      <div class="product-info-item"><div class="product-info-num">Bold</div><div class="product-info-label">Prints</div></div>
+      <div class="product-info-item"><div class="product-info-num">58"</div><div class="product-info-label">Width</div></div>
+      <div class="product-info-item"><div class="product-info-num">Vivid</div><div class="product-info-label">Colours</div></div>
+      <div class="product-info-item"><div class="product-info-num">B2B</div><div class="product-info-label">Wholesale</div></div>
+    </div>
+    <div class="product-gallery-section">
+      <div class="gallery-title">✦ Our <span>Rayon Print</span> Gallery</div>
+      <div class="photo-gallery">
+        <div class="gallery-item" onclick="openLightbox('poplin4.png')"><img src="poplin4.png" alt="Rayon Print"><div class="overlay-label">RAYON PRINT — FABRIC</div></div>
+        <div class="gallery-item" onclick="openLightbox('poplin2.png')"><img src="poplin2.png" alt="Rayon Print Stock"><div class="overlay-label">RAYON PRINT — STOCK</div></div>
+        <div class="gallery-item" onclick="openLightbox('poplin1.png')"><img src="poplin1.png" alt="Rayon Print Rolls"><div class="overlay-label">RAYON PRINT — ROLLS</div></div>
+      </div>
+    </div>
+    <div class="pdesc-wrap">
+      <div class="pdesc-inner">
+        <div><div class="pdesc-title">About Rayon Print</div><p class="pdesc-text">Our Rayon Print fabrics feature vibrant, fashion-forward patterns. Printed using high-quality reactive dyes for excellent wash fastness — available in seasonal and classic patterns to suit varied garment styles.</p></div>
+        <div>
+          <div class="spec-title">Product Specifications</div>
+          <div class="spec-row"><span class="spec-key">Material</span><span class="spec-val">100% Rayon</span></div>
+          <div class="spec-row"><span class="spec-key">Width</span><span class="spec-val">44" / 58"</span></div>
+          <div class="spec-row"><span class="spec-key">GSM</span><span class="spec-val">100–130 GSM</span></div>
+          <div class="spec-row"><span class="spec-key">Print Type</span><span class="spec-val">Reactive / Digital</span></div>
+          <div class="spec-row"><span class="spec-key">MOQ</span><span class="spec-val">Wholesale Only</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="product-enquiry">
+      <div class="enquiry-title">INTERESTED IN RAYON PRINT?</div>
+      <p class="enquiry-sub">Contact us for latest designs and wholesale pricing</p>
+      <div class="enquiry-btns"><button class="btn-wa-big" onclick="enquireProduct('Rayon Print')">📱 WhatsApp Enquiry</button></div>
+    </div>
+    <footer><p>© 2025 <span>Asian Fabric Mills</span> — A Cotton Product Unit ®</p></footer>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">✕</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+const WA_NUMBER='919521488835';
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(n+'-page').classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function showProduct(n){showPage(n);}
+function gotoId(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+function goMain(id){showPage('main');setTimeout(()=>gotoId(id),120);}
+function openLightbox(src){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox').classList.add('open');}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
+const colours=[
+  {num:'601',hex:'#E8F5E9'},{num:'602',hex:'#1565C0'},{num:'603',hex:'#B71C1C'},
+  {num:'604',hex:'#F9A825'},{num:'605',hex:'#2E2E2E'},{num:'606',hex:'#6A1B9A'},
+  {num:'607',hex:'#00838F'},{num:'608',hex:'#F06292'},{num:'609',hex:'#FF6F00'},
+  {num:'610',hex:'#424242'},{num:'611',hex:'#FF8A65'},{num:'612',hex:'#D32F2F'},
+  {num:'613',hex:'#7B1FA2'},{num:'614',hex:'#4DB6AC'},{num:'615',hex:'#43A047'},
+  {num:'616',hex:'#F9F176'},{num:'617',hex:'#29B6F6'},{num:'618',hex:'#FF7043'},
+  {num:'619',hex:'#8D6E63'},{num:'620',hex:'#E040FB'},{num:'621',hex:'#80CBC4'},
+  {num:'622',hex:'#5D4037'},{num:'623',hex:'#CE93D8'},{num:'624',hex:'#FFAB91'},
+  {num:'625',hex:'#A5D6A7'},{num:'626',hex:'#FF8A80'},{num:'627',hex:'#FF6D00'},
+  {num:'628',hex:'#BCAAA4'},{num:'629',hex:'#EF9A9A'},{num:'630',hex:'#4FC3F7'},
+  {num:'631',hex:'#66BB6A'},{num:'632',hex:'#B2FF59'},{num:'633',hex:'#EC407A'},
+  {num:'634',hex:'#37474F'},{num:'635',hex:'#FF80AB'},{num:'636',hex:'#880E4F'},
+  {num:'637',hex:'#546E7A'},{num:'638',hex:'#FF5722'},{num:'639',hex:'#8BC34A'},
+  {num:'640',hex:'#78909C'},{num:'641',hex:'#FFEE58'},{num:'642',hex:'#795548'},
+  {num:'643',hex:'#B0BEC5'},{num:'644',hex:'#0097A7'},{num:'645',hex:'#FF9800'},
+  {num:'646',hex:'#E91E63'},{num:'647',hex:'#9C27B0'},{num:'648',hex:'#607D8B'},
+  {num:'649',hex:'#CDDC39'},{num:'650',hex:'#F44336'},{num:'651',hex:'#3F51B5'},
+  {num:'652',hex:'#009688'},{num:'653',hex:'#FFC107'},{num:'654',hex:'#00BCD4'},
+  {num:'655',hex:'#8BC34A'},{num:'656',hex:'#FF5252'},{num:'657',hex:'#E040FB'},
+  {num:'658',hex:'#FFAB40'},{num:'659',hex:'#69F0AE'},{num:'660',hex:'#40C4FF'},
+  {num:'661',hex:'#EA80FC'},{num:'662',hex:'#FF6E40'},{num:'663',hex:'#B9F6CA'},
+  {num:'664',hex:'#CFD8DC'},{num:'665',hex:'#FF1744'},{num:'666',hex:'#2979FF'},
+  {num:'667',hex:'#00E676'},{num:'668',hex:'#FFD600'},{num:'669',hex:'#D500F9'},
+  {num:'670',hex:'#FF3D00'},
+];
+let selected=new Set();
+function renderGrid(){
+  const g=document.getElementById('colorGrid');if(!g)return;g.innerHTML='';
+  colours.forEach(c=>{
+    const sw=document.createElement('div');
+    sw.className='color-swatch'+(selected.has(c.num)?' selected':'');
+    sw.style.background=c.hex;
+    sw.innerHTML=`<span class="swatch-num">${c.num}</span>`;
+    sw.onclick=()=>toggle(c.num);g.appendChild(sw);
+  });
+}
+function toggle(num){if(selected.has(num))selected.delete(num);else selected.add(num);renderGrid();updatePanel();}
+function updatePanel(){
+  const panel=document.getElementById('selectedPanel');
+  const swatchBox=document.getElementById('selectedSwatches');
+  const textBox=document.getElementById('selectedText');
+  if(!panel)return;
+  if(selected.size===0){panel.classList.remove('visible');return;}
+  panel.classList.add('visible');
+  swatchBox.innerHTML='';
+  [...selected].forEach(num=>{
+    const c=colours.find(x=>x.num===num);
+    const div=document.createElement('div');
+    div.className='mini-swatch';div.style.background=c.hex;
+    div.innerHTML=`${num}<button class="remove-btn" onclick="toggle('${num}')">✕</button>`;
+    swatchBox.appendChild(div);
+  });
+  textBox.textContent=`Asian Fabric Mills – Colour Enquiry\nSelected Colours: ${[...selected].join(', ')}`;
+}
+function copyText(){
+  navigator.clipboard.writeText(document.getElementById('selectedText').textContent).then(()=>{
+    const t=document.getElementById('copyToast');t.style.display='block';
+    setTimeout(()=>t.style.display='none',2000);
+  });
+}
+function sendWhatsApp(){window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(document.getElementById('selectedText').textContent)}`,'_blank');}
+function clearAll(){selected.clear();renderGrid();updatePanel();}
+function submitEnquiry(){
+  const n=document.getElementById('fname').value||'Customer';
+  const p=document.getElementById('fphone').value||'';
+  const pr=document.getElementById('fproduct').value||'General';
+  const m=document.getElementById('fmessage').value||'';
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hello Asian Fabric Mills,\n\nName: ${n}\nPhone: ${p}\nProduct: ${pr}\nMessage: ${m}`)}`,'_blank');
+}
+function enquireProduct(p){window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hello Asian Fabric Mills,\n\nI am interested in: ${p}\n\nPlease share wholesale pricing and availability.`)}`,'_blank');}
+renderGrid();
+</script>
+</body>
+</html>
